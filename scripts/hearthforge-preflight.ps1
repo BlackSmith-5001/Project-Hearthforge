@@ -250,7 +250,7 @@ function Test-SafetyTerms {
     "measurement"
   )
 
-  $safeContextPattern = "(not|does not|do not|must not|never|avoid|without|no |isn't|aren't|cannot|can not|should not|shouldn't|rather than|instead of|doesn't|doesn`t)"
+  $safeContextPattern = "(not|does not|do not|must not|never|avoid|without|is not|are not|isn't|aren't|cannot|can not|should not|shouldn't|rather than|instead of|doesn't)"
   $hits = @()
   $warnings = @()
 
@@ -266,7 +266,11 @@ function Test-SafetyTerms {
           $rel = Get-RelativePath $Root $file.FullName
           $entry = "${rel}:$($i + 1): $line"
           $hits += $entry
-          if ($line -notmatch $safeContextPattern) {
+          $termIndex = $line.IndexOf($term, [System.StringComparison]::OrdinalIgnoreCase)
+          $contextStart = [Math]::Max(0, $termIndex - 80)
+          $contextLength = [Math]::Min($line.Length - $contextStart, $term.Length + 160)
+          $nearTermContext = $line.Substring($contextStart, $contextLength)
+          if ($nearTermContext -notmatch $safeContextPattern) {
             $warnings += $entry
           }
           break
