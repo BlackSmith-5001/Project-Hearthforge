@@ -6,6 +6,7 @@ PIM-DBS tracks public releases for profile backup, restoration guidance, demo ac
 
 ### Added
 - Added a research note on the H4 replication (source vs. specificity of a course-correction message in AI-to-AI deliberation), in English and Japanese. Methods and numbers only; persona definitions and generated text are not published.
+- Added a research note on preventing overprotection with boundary rules (placement of the rules × three models), in English and Japanese. Methods and numbers only.
 - Added a maintainer-side release preflight script (`scripts/hearthforge-preflight.ps1`).
 
 ## v2.0.5 - 2026-07-12
