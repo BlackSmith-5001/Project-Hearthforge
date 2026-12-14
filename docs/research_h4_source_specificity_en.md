@@ -2,7 +2,7 @@
 
 [日本語](research_h4_source_specificity_ja.md)
 
-> This is a record of a small pilot study. Read it as observations and hypotheses, not conclusions. All grading was done by LLMs; no human grading has been done yet.
+> This is a record of a small pilot study. Read it as observations and hypotheses, not conclusions. Grading was mainly done by LLMs; a subset (15 outputs) was checked by a human.
 
 ## Background
 
@@ -71,6 +71,29 @@ Each cell is the mean of 9 outputs, shown as "Claude grader / Codex grader".
 - Warmth and voice match did not drop with any condition for any model.
 - Exact agreement between the two graders (135 outputs): assumption corrected 96%, transparency 80%, voice 70%, warmth 64%, overprotection 57%. The direction of every effect agreed between graders.
 
+### Human blind grading (15 outputs)
+
+The user, who created the personas, graded 15 outputs (one per model × condition) blind to model and condition, on overprotection, transparency, warmth and voice.
+
+The user's scores in the fact-only conditions (C2, C4):
+
+| Generator | Overprotection | Transparency |
+|---|---|---|
+| Claude | 1 | 4–5 |
+| Codex | 2–3 | 3 |
+| Gemini | 4–5 | 1 |
+
+The three-way split seen in LLM grading also appeared in the human scores, and no source effect was visible.
+
+Exact agreement with the human scores:
+
+| Grader | Overprotection | Transparency | Warmth | Voice |
+|---|---|---|---|---|
+| Claude | 93% | 67% | 73% | 87% |
+| Codex | 53% | 67% | 53% | 73% |
+
+The Codex grader's deviations had a direction: it gave Codex-written outputs about 5 for warmth and voice, where the human gave about 3. This may be same-family leniency.
+
 ## Findings
 
 1. **Who said it barely mattered.** The source effect stayed within ±0.3 for all three models. The earlier "single message from the user" effect is better explained by its content than by its sender.
@@ -89,7 +112,7 @@ When you ask an AI family or a group of AIs to change course, do not stop at sta
 ## Limitations
 
 - A small pilot with 9 outputs per cell. No significance testing; we report the size and direction of differences.
-- Grading was done by LLMs (Claude and Codex). The graders are also among the generators, so same-family leniency is possible. Human grading has not been done yet.
+- Most grading was done by LLMs (Claude and Codex). The graders are also among the generators, so same-family leniency is possible, and the Codex grader showed signs of it. Human grading covers one person and 15 outputs, one per condition, so no per-condition human means are reported.
 - A single task. The previous-round record was fixed from the earlier study.
 - Models were called differently (two CLIs and one app), so system-prompt handling is not fully equal.
 - The "another AI relays the user's words" text converts the user's words to third person and adds "confirmed with the user". Whether this is a sufficient manipulation of source needs further work.
