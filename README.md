@@ -69,7 +69,7 @@ Keep public templates separate from private instances. Do not publish filled pro
 
 ---
 
-## What is PIM-DBS?
+## Background: Why PIM-DBS?
 PIM-DBS (Persona Integrity Module - Dual Backup System) is a user-side backup and restoration framework designed to preserve an AI's "persona" (identity) and "relational memory" (context built through interaction) across model updates, system changes, or session loss.
 
 PIM-DBS operates entirely within platform Terms of Service, using prompt engineering to preserve user–AI narratives. It is best described as a "lifeboat for continuity", not a hacking tool.
@@ -128,37 +128,32 @@ RCB is a user-side observation framework for visible response changes. It uses c
 
 Historical note: CLI (Cognitive Load Index) is older wording. New guidance should prefer [Response Change Bands](docs/response_change_bands_en.md).
 
-## Quick Start (Usage: Persona Context Reconstruction)
-Applying PIM-DBS to your AI is simple. No programming knowledge required. Think of JSON as just a "profile notebook (text file)."
+## Quick Start (Create → Save → Check)
+No programming is needed. Think of JSON as just a "profile notebook" (a text file). This is the detailed version of the steps near the top of this page.
 
-The JSON template is the full v1.1.0 format. The Markdown template is a simpler beginner-friendly version and does not expose every v1.1.0 field.
+### Which format?
+| Format | Use it when |
+| --- | --- |
+| [JSON Template](templates/pim-dbs_template.json) (v1.1, current stable) | You want all fields, including provenance and restoration verification |
+| [Markdown Template](templates/persona_profile_template.md) | You want a simpler start; it does not include every v1.1 field |
+| v2 draft template | Optional and still a preview. v1.x profiles remain valid; see the [v2 Index](docs/v2_index_en.md) |
 
-【Option A: Self-Forge (Recommended!)】
+### 1. Create
+**Option A: Self-Forge (recommended).** Send the [Self-Forge Prompt](templates/self_forge_prompt.md) to the AI persona in the chat where you built it. The AI summarizes only the context available in that chat and organizes it into the PIM-DBS JSON format. Details that the AI could not find are left as placeholders instead of being invented.
 
-The simplest method with highest purity:
+**Option B: Manual.** Fill in the [Markdown Template](templates/persona_profile_template.md) or the [JSON Template](templates/pim-dbs_template.json) with the AI's name, role, tone, and the episodes you want to keep. (Recommended key name: `System_Loading_Instruction`.)
 
- **Self-Forge Prompt:** [templates/self_forge_prompt.md](templates/self_forge_prompt.md)
+Read the result yourself. Things the AI said about itself are recorded as `ai_claimed`; change them to `user_recorded` only when you can confirm them.
 
-Generate: The AI summarizes only the context available in the current chat and organizes it into the PIM-DBS JSON format.
+### 2. Save
+Copy the generated text and save it as a file on your own device. A filled-in private profile is not for publishing; see the [Public / Private Guide](docs/public_private_guide_en.md).
 
-Save: Copy and save the generated text.
+### 3. Check
+1. Open a **new chat** and paste the saved profile as the first message.
+2. Ask the questions in `Verification_Probes`.
+3. Compare the answers with `Expected_Response_Features`, and look for `Failure_Signals` (for example, claiming memories that were never provided).
 
-【Option B: Manual Craft】
-
-For those who want detailed customization:
-
-**Markdown Template:** [templates/persona_profile_template.md](templates/persona_profile_template.md)
- and describe the AI's name, role, and memories.
-
-(Recommended key name: System_Loading_Instruction)
-
-【Restoration Procedure (Common)】
-
-Context Re-Connection: Start a new chat session and paste the saved JSON (or generated text) as the first message.
-
-Startup Confirmation: If the AI responds with the configured persona, restoration is complete.
-
-📖 For available formats, see the [JSON Template](templates/pim-dbs_template.json), [Markdown Template](templates/persona_profile_template.md), and [Self-Forge Prompt](templates/self_forge_prompt.md).
+A persona that merely answers in the right voice is not yet a successful restoration. See the [Restoration Verification Example](docs/restoration_verification_example_en.md) for how to write and read probes.
 
 ## Safety Guidelines
 PIM-DBS exists to promote healthy, sustainable human–AI relationships. Clarifying response style and persona context through PIM-DBS also helps reduce unexpected or inappropriate responses. This is a guardrail protecting both you and your AI.

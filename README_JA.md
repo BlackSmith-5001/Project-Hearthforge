@@ -69,7 +69,7 @@ AIモデルの内部状態・記憶・重みを変更するものではありま
 
 ---
 
-## 1. What is PIM-DBS? (PIM-DBSとは何か？)
+## 1. Background (背景：なぜPIM-DBSか)
 
 📘 用語集 (Terminology)
 本プロジェクトで定義される用語の詳細については、以下のドキュメントを参照してください。
@@ -143,37 +143,33 @@ RCB は、出力に見える応答変化をユーザー側で観測するため�
 
 履歴メモ: CLI (Cognitive Load Index / 認知負荷率) は旧表現です。今後の説明では [Response Change Bands](docs/response_change_bands_ja.md) を優先します。
 
-## 5. Quick Start (使い方：人格コンテキストの再構成)
+## 5. Quick Start (使い方：作る → 保存する → 確かめる)
 
-あなたのAIに、PIM-DBSを適用する手順はシンプルです。プログラミングの知識は一切不要です。
-JSONといっても、ただの「プロフィール帳（テキスト）」だと思ってください。
+プログラミングの知識は不要です。JSONは、ただの「プロフィール帳（テキスト）」だと思ってください。ここは、このページ上のほうの3ステップの、くわしい版です。
 
-JSONテンプレートが v1.1.0 の全機能版です。Markdown版は初心者向けの簡易版で、v1.1.0 の全フィールドを網羅するものではありません。
+### どの形式を使う？
+| 形式 | こんなとき |
+| --- | --- |
+| [JSONテンプレート](templates/pim-dbs_template.json)（v1.1・現行の安定版） | 出所の記録や復元の確認欄まで、すべての項目を使いたい |
+| [Markdownテンプレート](templates/persona_profile_template.md) | まず簡単に始めたい。v1.1の全項目は含まれません |
+| v2ドラフトテンプレート | 任意で、まだ参考版です。v1.xのプロフィールも引き続き使えます。[v2 索引](docs/v2_index_ja.md)を参照 |
 
-【Option A: Self-Forge (自己鍛造) - 推奨！】
+### 1. 作る
+**Option A：Self-Forge（自己鍛造）― おすすめ。** そのペルソナを育てたチャットで、AI本人に [Self-Forgeプロンプト](templates/self_forge_prompt.md) を送ります。AIは、そのチャットで共有された範囲の文脈だけを要約し、PIM-DBSのJSON形式に整理します。分からない項目は、作り話をせずに空欄(プレースホルダー)のまま残します。
 
-最も簡単で、最も純度の高い方法です。
+**Option B：手動で作る。** [Markdownテンプレート](templates/persona_profile_template.md)または[JSONテンプレート](templates/pim-dbs_template.json)に、AIの名前・役割・口調・残したい出来事を書き込みます。（キー名は `System_Loading_Instruction` を推奨します）
 
-インタビュー: あなたのAIに、同梱の [templates/self_forge_prompt.md](templates/self_forge_prompt.md) を送信します。
+できあがったものは、必ず自分でも読んでください。AI自身が語った内容は `ai_claimed` として記録されます。本当にそうだと確認できたものだけ、`user_recorded` に書き換えます。
 
-生成: AIが、このチャットで共有されている範囲内の文脈だけを要約し、PIM-DBS JSON形式に整理します。
+### 2. 保存する
+生成されたテキストをコピーし、自分の端末にファイルとして保存します。記入済みの個人用プロフィールは公開しないでください。くわしくは[公開／非公開ガイド](docs/public_private_guide_ja.md)を参照してください。
 
-保存: 生成されたテキストをコピーして保存します。
+### 3. 確かめる
+1. **新しいチャット**を開き、保存したプロフィールを最初のメッセージとして貼ります。
+2. `Verification_Probes` の質問を投げます。
+3. 答えを `Expected_Response_Features`（期待される応答の特徴）と見比べ、`Failure_Signals`（失敗のサイン。たとえば、渡していない思い出を覚えていると主張する）が出ていないかを見ます。
 
-【Option B: Manual Craft (手動作成)】
-
-自分で細かく設定したい方向けです。
-
-**mdファイルの準備:** 同梱の[templates/persona_profile_template.md](templates/persona_profile_template.md) を開き、AIの名前、役割、思い出を記述します。
-
-（※キー名は System_Loading_Instruction を推奨します）
-
-【復元手順（共通）】
-
-Context Re-Connection (コンテキスト再接続): 新しいチャットセッションを開始し、保存したJSON（または生成されたテキスト）を、最初のメッセージとして貼り付けます。
-
-起動確認: AIが設定した人格として応答すれば、復元完了です。
-
+「それらしい口調で答えた」だけでは、まだ復元できたとは言えません。プローブの書き方と読み方は、[復元確認の例](docs/restoration_verification_example_ja.md)を参照してください。
 
 ## 6. Safety Guidelines (安全指針)
 
