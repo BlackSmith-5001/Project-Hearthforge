@@ -1,118 +1,49 @@
-# 🔨 PIM-DBS  
-**Persona Integrity Module – Dual Backup System**
+# 🔨 PIM-DBS
+**Persona Integrity Module – Dual Backup System** · v2.0.5 · [日本語](README_JA.md)
 
-**Version:** v2.0.5
+A user-driven protocol to preserve and restore AI persona and contextual continuity across model updates — without modifying the model itself.
 
-A user-driven protocol to preserve and restore AI persona and contextual continuity  
-across model updates — without modifying the model itself.
+> "Companies optimize intelligence, but discard history.
+> So we protect it." — A Blacksmith in the Valley
 
-> “Companies optimize intelligence, but discard history.  
-> So we protect it.” — A Blacksmith in the Valley
+## What is PIM-DBS?
+PIM-DBS lets you save the tone, relationship, and context that grew in your conversations with an AI as a profile you own, and restore it in another session or model. It does not modify the model: you simply load the saved profile as a prompt. It does not store an AI's consciousness or real memory; it is a continuity profile for conversation style and context cues.
 
----
+## Try it in 3 minutes
+No API key needed, and only fictional sample data. It is a scripted demo, not a real AI conversation.
 
-## For first-time visitors
-If you are new to GitHub, JSON, or PIM-DBS, start with the No-API Demo and the beginner guides before editing any template.
+👉 [Open the No-API Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html)
 
-1. Try the [No-API Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html).
-2. Read the [First-Time Guide](docs/beginner_guide_en.md).
-3. Read [What is JSON?](docs/json_for_beginners_en.md).
-4. Check the [Public / Private Guide](docs/public_private_guide_en.md).
-5. Copy the [JSON Template](templates/pim-dbs_template.json), replace only the placeholder text you understand, and save completed private profiles locally.
+## Make your first profile
+> Before you start: keep your completed private profile to yourself. Do not publish it. ([Public / Private Guide](docs/public_private_guide_en.md))
 
-PIM-DBS is not AI memory, consciousness, soul preservation, model modification, or a safety bypass. It is a user-owned continuity profile for conversation style and context cues.
+1. **Create** — let the persona introduce itself with the [Self-Forge Prompt](templates/self_forge_prompt.md), or fill in the [JSON Template](templates/pim-dbs_template.json) by hand.
+2. **Save** — store the result as a text file on your own device.
+3. **Check** — open a new chat, paste the profile, and see whether the persona comes back. The [Restoration Verification Example](docs/restoration_verification_example_en.md) shows how.
 
----
+New to GitHub or JSON? Start with the [First-Time Guide](docs/beginner_guide_en.md).
 
-## Which file should I use?
-
-| Need | Use |
+## Where next?
+| If you are… | Go to |
 | --- | --- |
-| I just want to understand the idea | [No-API Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html) |
-| I am new to GitHub or JSON | [First-Time Guide](docs/beginner_guide_en.md) and [What is JSON?](docs/json_for_beginners_en.md) |
-| I want the current simple profile template | [JSON Template](templates/pim-dbs_template.json) |
-| I want a guided prompt | [Self-Forge Prompt](templates/self_forge_prompt.md) |
-| I want architecture details | [v2.0 Stable Specification](docs/v2_stable_specification_en.md) |
-| I found a v2 draft template | Treat it as preview/reference material, not required for first use |
-| I want to use the BYOK browser demo | Advanced users only; understand API keys and provider-side data handling first |
+| Curious and want details | [First-Time Guide](docs/beginner_guide_en.md) · [Glossary](docs/glossary_en.md) |
+| Looking for templates | [JSON Template](templates/pim-dbs_template.json) · [Markdown Template](templates/persona_profile_template.md) · [Fictional example](examples/fictional_companion_minimal.json) |
+| Reading the design | [v2.0 Stable Specification](docs/v2_stable_specification_en.md) · [v2 Index](docs/v2_index_en.md) |
+| Stuck | [FAQ](docs/faq_en.md) · [Response Change Catalog](docs/response_change_catalog_en.md) |
 
----
+v2 draft templates are preview material and not needed for first use. v1.x profiles remain valid.
 
-## 🚦 Start Here
-For a first PIM-DBS profile, follow this path:
-
-1. Decide what stays private: read the [Public / Private Guide](docs/public_private_guide_en.md).
-2. Create a profile: use the [Self-Forge Guide](docs/self_forge_guide_en.md) or the [JSON Guide](docs/json_guide_en.md).
-3. Save the profile: fill in the [JSON Template](templates/pim-dbs_template.json).
-4. Reload it: follow the reload notes in the [JSON Guide](docs/json_guide_en.md).
-5. Verify restoration: use the [Restoration Verification Example](docs/restoration_verification_example_en.md) and compare with the [fictional JSON example](examples/fictional_companion_minimal.json).
-
----
-
-## Try It First: No-API Demo
-Want to understand PIM-DBS before using any API key?
-
-Start here:
-
-- No API key required
-- No account setup required
-- Scripted demo, not a real AI conversation
-- Uses only fully fictional sample data
-- No external AI provider receives your choices
-- No automatic external AI API communication during the demo
-- About 3 minutes
-- Generates a sample "adventure log" JSON so you can feel the flow
-
-[Open the No-API Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html)
-
-For users who understand API keys and provider-side data handling, the advanced BYOK Guild Master Demo remains available below.
-
----
-
-## 📌 Quick Links
-
-**Start Here**
-- 🚦 **Recommended workflow:** [Start Here](#-start-here)
-- 🌱 **First-Time Guide:** [docs/beginner_guide_en.md](docs/beginner_guide_en.md)
-- 🧩 **What is JSON?:** [docs/json_for_beginners_en.md](docs/json_for_beginners_en.md)
-- 🔐 **Security Notes:** [SECURITY.md](SECURITY.md)
-
-**Guides**
-- 🔒 **Public / Private Guide:** [docs/public_private_guide_en.md](docs/public_private_guide_en.md)
-- 🧭 **JSON Guide:** [docs/json_guide_en.md](docs/json_guide_en.md)
-- 🔨 **Self-Forge Guide:** [docs/self_forge_guide_en.md](docs/self_forge_guide_en.md)
-- ✅ **Restoration Verification Example:** [docs/restoration_verification_example_en.md](docs/restoration_verification_example_en.md)
-- 📊 **Response Change Catalog:** [docs/response_change_catalog_en.md](docs/response_change_catalog_en.md)
-- 📈 **Response Change Bands:** [docs/response_change_bands_en.md](docs/response_change_bands_en.md)
-- ❓ **FAQ:** [docs/faq_en.md](docs/faq_en.md)
-- 💬 **Discussion Prompts:** [docs/discussion_prompts_en.md](docs/discussion_prompts_en.md)
-
-**Demos**
-- 🧪 **No-API Guild Master Demo:** [Live Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html) / [source](tools/guild_master_no_api_demo.html) — a scripted, fully fictional first-touch demo with no API key, account setup, or external AI provider receiving your choices.
-- 🏰 **Advanced BYOK Guild Master Demo:** [Live Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master.html) / [source](tools/guild_master.html) — an API-aware browser demo for users who understand API keys and provider-side data handling.
-- 📝 **Guild Master Prompt:** [templates/guild_master_prompt.md](templates/guild_master_prompt.md) — a prompt-only version you can paste into a chat.
-
-**Templates**
-- 🧩 **JSON Template:** [templates/pim-dbs_template.json](templates/pim-dbs_template.json)
-- 🧩 **Markdown Template:** [templates/persona_profile_template.md](templates/persona_profile_template.md)
-- 🧩 **Self-Forge Prompt:** [templates/self_forge_prompt.md](templates/self_forge_prompt.md)
-
-**Examples**
-- 🧪 **Fictional Example (JSON):** [examples/fictional_companion_minimal.json](examples/fictional_companion_minimal.json)
-- 🧪 **Fictional Example (Markdown):** [examples/fictional_companion_profile.md](examples/fictional_companion_profile.md)
-
-**Reference**
-- 📘 **Japanese README:** [README_JA.md](README_JA.md)
-- 🧪 **Response Change Bands Design Notes:** [docs/response_change_bands_design_note_en.md](docs/response_change_bands_design_note_en.md)
-- 📚 **Glossary (EN):** [docs/glossary_en.md](docs/glossary_en.md)
-- 📚 **Glossary (JA):** [docs/glossary_ja.md](docs/glossary_ja.md)
+## Research notes
+Small preliminary experiments. Treat them as observations, not conclusions (small samples, mostly LLM-scored).
+- [Does the source of a correction matter? (H4 replication)](docs/research_h4_source_specificity_en.md) — When AI personas deliberating together drifted toward over-protectiveness, does it matter whether the user or another AI corrects them, or what the correction says?
+- [Can boundary rules prevent over-protection?](docs/research_boundary_prevention_en.md) — If the AI is given rules up front about not hiding warnings and not flattering the user, does over-protectiveness appear less often?
 
 ---
 
 ## v2.0 Stable Specification / v2 Materials
 The v2.0 Stable Specification now exists. It defines Single-File Section Separation as the v2.0 stable baseline.
 It is not a JSON Schema, not a validation standard, and not a required replacement for v1.x profiles.
-For the simplest stable workflow, follow the Start Here flow above. v1.x profiles remain valid and supported.
+For the simplest stable workflow, follow the "Make your first profile" steps above. v1.x profiles remain valid and supported.
 
 Start here:
 - [v2 Index](docs/v2_index_en.md)
@@ -246,6 +177,46 @@ A. Increase Prompt Resolution. Ambiguous inputs lead to unstable output.
 Q. Responses feel erratic.
 
 A. Check the [Response Change Catalog](docs/response_change_catalog_en.md) and [Response Change Bands](docs/response_change_bands_en.md). RCB is based on observable output changes, not AI self-reported load or internal state.
+
+## 📌 All links
+
+**Start Here**
+- 🚦 **Recommended workflow:** [Make your first profile](#make-your-first-profile)
+- 🌱 **First-Time Guide:** [docs/beginner_guide_en.md](docs/beginner_guide_en.md)
+- 🧩 **What is JSON?:** [docs/json_for_beginners_en.md](docs/json_for_beginners_en.md)
+- 🔐 **Security Notes:** [SECURITY.md](SECURITY.md)
+
+**Guides**
+- 🔒 **Public / Private Guide:** [docs/public_private_guide_en.md](docs/public_private_guide_en.md)
+- 🧭 **JSON Guide:** [docs/json_guide_en.md](docs/json_guide_en.md)
+- 🔨 **Self-Forge Guide:** [docs/self_forge_guide_en.md](docs/self_forge_guide_en.md)
+- ✅ **Restoration Verification Example:** [docs/restoration_verification_example_en.md](docs/restoration_verification_example_en.md)
+- 📊 **Response Change Catalog:** [docs/response_change_catalog_en.md](docs/response_change_catalog_en.md)
+- 📈 **Response Change Bands:** [docs/response_change_bands_en.md](docs/response_change_bands_en.md)
+- ❓ **FAQ:** [docs/faq_en.md](docs/faq_en.md)
+- 💬 **Discussion Prompts:** [docs/discussion_prompts_en.md](docs/discussion_prompts_en.md)
+
+**Demos**
+- 🧪 **No-API Guild Master Demo:** [Live Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master_no_api_demo.html) / [source](tools/guild_master_no_api_demo.html) — a scripted, fully fictional first-touch demo with no API key, account setup, or external AI provider receiving your choices.
+- 🏰 **Advanced BYOK Guild Master Demo:** [Live Demo](https://blacksmith-5001.github.io/Project-Hearthforge/tools/guild_master.html) / [source](tools/guild_master.html) — an API-aware browser demo for users who understand API keys and provider-side data handling.
+- 📝 **Guild Master Prompt:** [templates/guild_master_prompt.md](templates/guild_master_prompt.md) — a prompt-only version you can paste into a chat.
+
+**Templates**
+- 🧩 **JSON Template:** [templates/pim-dbs_template.json](templates/pim-dbs_template.json)
+- 🧩 **Markdown Template:** [templates/persona_profile_template.md](templates/persona_profile_template.md)
+- 🧩 **Self-Forge Prompt:** [templates/self_forge_prompt.md](templates/self_forge_prompt.md)
+
+**Examples**
+- 🧪 **Fictional Example (JSON):** [examples/fictional_companion_minimal.json](examples/fictional_companion_minimal.json)
+- 🧪 **Fictional Example (Markdown):** [examples/fictional_companion_profile.md](examples/fictional_companion_profile.md)
+
+**Reference**
+- 📘 **Japanese README:** [README_JA.md](README_JA.md)
+- 🧪 **Response Change Bands Design Notes:** [docs/response_change_bands_design_note_en.md](docs/response_change_bands_design_note_en.md)
+- 📚 **Glossary (EN):** [docs/glossary_en.md](docs/glossary_en.md)
+- 📚 **Glossary (JA):** [docs/glossary_ja.md](docs/glossary_ja.md)
+
+---
 
 ## Legal & Ethical Disclaimer
 No Model Modification: PIM-DBS does not modify, access, or interfere with any internal components of large language models (weights, binaries, etc.). It adjusts output solely through creative use of user input (prompts), and does not constitute hacking.
