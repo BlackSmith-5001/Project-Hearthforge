@@ -37,6 +37,7 @@ v2 draft templates are preview material and not needed for first use. v1.x profi
 Small preliminary experiments. Treat them as observations, not conclusions (small samples, mostly LLM-scored).
 - [Does the source of a correction matter? (H4 replication)](docs/research_h4_source_specificity_en.md) — When AI personas deliberating together drifted toward over-protectiveness, does it matter whether the user or another AI corrects them, or what the correction says?
 - [Can boundary rules prevent over-protection?](docs/research_boundary_prevention_en.md) — If the AI is given rules up front about not hiding warnings and not flattering the user, does over-protectiveness appear less often?
+- [Do AIs treat another AI's guess as fact?](docs/research_assumption_source_en.md) — If the AI is told not to treat other AIs' guesses as fact, does it stop building on them, and does it check with the user instead?
 
 ---
 
