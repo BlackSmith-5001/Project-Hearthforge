@@ -74,7 +74,20 @@ The AI may summarize incorrectly, overstate continuity, invent details, or descr
 
 Never treat AI-generated claims about internal memory, consciousness, emotions, or hidden state as verified fact.
 
-## 9. Public / private reminder
+## 9. Refine it in a few rounds
+
+The first draft is rarely accurate. The AI fills gaps with plausible details, and once it has said something it tends to stay consistent with it. A few short rounds between you and the persona usually improve the draft more than one long prompt.
+
+1. **Correct the draft.** Read it in the same chat and mark what is wrong, missing, or exaggerated. Fix it in the JSON yourself. Keep `ai_claimed` for what the persona said about itself, and use `user_recorded` only for what you confirmed.
+2. **Add what only you know.** Episodes, boundaries, and phrases the persona would never say. You may ask the persona to react, but record only what you agree with.
+3. **Test in a fresh chat.** Load the profile in a new chat and ask your `Verification_Probes`. Confirmation inside the same chat does not count, because the AI tends to stay consistent with what it already said there.
+4. **Fix the cause and repeat.** If an answer misses the expected features or shows a failure signal, go back to the draft and fix the part that caused it.
+
+As a rule of thumb, stop when two fresh-chat checks in a row show no new failure signals, or when your edits are only about wording. Do not chase an identical result. The goal is continuity, not a copy.
+
+Rounds can also compound mistakes: a wrong detail that the persona repeats may start to feel true. Re-check important details against your own records.
+
+## 10. Public / private reminder
 
 Before publishing or sharing a generated profile, review it as a private instance.
 
@@ -82,7 +95,7 @@ Remove real names, workplaces, addresses, medical details, family circumstances,
 
 See [Public / Private Guide](public_private_guide_en.md).
 
-## 10. JSON Guide
+## 11. JSON Guide
 
 Self-Forge creates a draft, but the JSON Guide explains what each section means.
 
